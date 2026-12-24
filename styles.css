@@ -1,0 +1,270 @@
+:root {
+  --bg: #0e1436;
+  --bg-2: #19245b;
+  --texto: #fff8ee;
+  --dourado: #f6c453;
+  --vermelho: #c92a2a;
+  --verde: #1f7a4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, var(--bg-2), var(--bg)) !important;
+  color: var(--texto);
+  font-family: 'Lora', Georgia, serif;
+}
+
+.capa {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 14, 36, 0.92);
+  z-index: 20;
+  transition: opacity 0.4s ease;
+}
+
+.capa.escondida {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cartao-capa {
+  text-align: center;
+  max-width: 440px;
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 196, 83, 0.35);
+}
+
+.titulo {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 8vw, 4.8rem);
+  margin: 6px 0 12px;
+  color: var(--dourado);
+  font-weight: 400;
+}
+
+.subtitulo, .mensagem-capa {
+  margin: 0 0 18px;
+  opacity: 0.92;
+}
+
+.btn-principal, .btn-secundario {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-principal {
+  background: var(--vermelho);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-secundario {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--texto);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.palco {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contador-box {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.contador-numero {
+  font-size: 2rem;
+  color: var(--dourado);
+}
+
+.contador-legenda {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.controles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cenario {
+  position: relative;
+  min-height: 430px;
+  border-radius: 24px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.estrela {
+  font-size: 2.6rem;
+  color: var(--dourado);
+  animation: descer 1.4s ease-out forwards;
+}
+
+@keyframes descer {
+  from { transform: translateY(-90px) scale(0.7); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.arvore {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-bottom: 210px solid var(--verde);
+  margin: 8px 0 18px;
+}
+
+.bola {
+  position: absolute;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.b1 { top: 65px; left: -38px; color: #ff6b6b; }
+.b2 { top: 115px; left: 16px; color: #ffd43b; }
+.b3 { top: 160px; left: -56px; color: #74c0fc; }
+
+.presentes {
+  display: flex;
+  gap: 14px;
+  z-index: 2;
+}
+
+.presente {
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.envelope {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #fff3d6;
+  color: #3a1f0d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cena-caixa {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 30;
+}
+
+.cena-caixa.ativa {
+  display: grid;
+}
+
+.caixa {
+  position: relative;
+  width: 280px;
+  padding: 36px 22px 24px;
+  border-radius: 16px;
+  background: var(--vermelho);
+}
+
+.tampa {
+  position: absolute;
+  top: -16px;
+  left: -8px;
+  right: -8px;
+  height: 32px;
+  border-radius: 10px;
+  background: #e03131;
+  z-index: 5 !important;
+  transition: transform 0.45s ease;
+}
+
+.cena-caixa.ativa .tampa {
+  transform: translateY(-48px) rotate(-8deg);
+}
+
+.papel {
+  background: #fff9eb;
+  color: #2b1d14;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.noel {
+  position: fixed;
+  bottom: 18px;
+  right: -80px;
+  font-size: 3rem;
+  transition: transform 1.2s ease;
+  pointer-events: none;
+}
+
+.noel.ativo {
+  transform: translateX(-220px);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 20, 45, 0.95);
+  color: var(--texto);
+  border: 1px solid rgba(246, 196, 83, 0.45);
+  padding: 12px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 40;
+}
+
+.toast.visivel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

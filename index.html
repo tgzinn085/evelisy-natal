@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Cartão de Natal — Thiago para Evelisy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="capa" class="capa">
+    <div class="cartao-capa">
+      <p class="subtitulo">Para Evelisy • Com carinho, Thiago</p>
+      <h1 class="titulo">Feliz Natal</h1>
+      <p class="mensagem-capa">Um cartão interativo com contador de dias em tempo real.</p>
+      <button id="btnAbrir" class="btn-principal" type="button">Abrir cartão</button>
+    </div>
+  </div>
+
+  <main id="palco" class="palco" aria-live="polite">
+    <header class="topo">
+      <div class="contador-box">
+        <span class="contador-label">Dias</span>
+        <strong id="dias" class="contador-numero">0</strong>
+        <span id="contadorLegenda" class="contador-legenda">desde 25/12/2025</span>
+      </div>
+      <div class="controles">
+        <button id="btnModo" class="btn-secundario" type="button">Modo: Desde o início</button>
+        <button id="btnMusica" class="btn-secundario" type="button">Música: Pausada</button>
+      </div>
+    </header>
+
+    <section class="cenario">
+      <div id="estrela" class="estrela" title="Estrela do topo">★</div>
+      <div class="arvore" aria-label="Árvore de Natal">
+        <button class="bola b1" type="button" data-msg="Que o nosso Natal seja cheio de luz e paz.">●</button>
+        <button class="bola b2" type="button" data-msg="Obrigado por cada sorriso ao longo do ano.">●</button>
+        <button class="bola b3" type="button" data-msg="Que venham muitos outros capítulos juntos.">●</button>
+      </div>
+
+      <div class="presentes">
+        <button class="presente" type="button" data-msg="Presente 1: Um abraço bem apertado.">🎁</button>
+        <button id="btnCaixa" class="presente destaque" type="button" data-msg="Abrindo a caixa especial...">🎀</button>
+      </div>
+
+      <div id="env" class="envelope" role="button" tabindex="0" aria-label="Abrir carta do envelope">
+        <span>✉ Carta</span>
+      </div>
+
+      <div id="cena" class="cena-caixa" aria-hidden="true">
+        <div id="caixa" class="caixa">
+          <div id="tampa" class="tampa"></div>
+          <div id="papel" class="papel">
+            <p>Feliz Natal, Evelisy! Que o próximo ano seja ainda mais especial para nós.</p>
+            <button id="btnFecharCena" class="btn-secundario" type="button">Fechar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="noel" class="noel" aria-hidden="true">🎅</div>
+    </section>
+
+    <aside id="toast" class="toast" role="status" aria-live="polite"></aside>
+  </main>
+
+  <!-- Coloque audio.mp3 na raiz do repositório ou troque src por uma URL/data URI -->
+  <audio id="trilhaNatal" preload="none" loop>
+    <source src="./audio.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>
